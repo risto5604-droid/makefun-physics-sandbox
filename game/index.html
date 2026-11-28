@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SpanLab — Bridge Stress Physics Sandbox</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #141c26; font-family: system-ui, -apple-system, sans-serif; }
+  #app { display: flex; flex-direction: column; height: 100%; }
+  header { background: #1c2836; color: #f2f5f8; padding: 5px 12px; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  header h1 { margin: 0; font-size: 17px; letter-spacing: 0.5px; }
+  header h1 span { color: #ffd94d; }
+  header p { margin: 0; font-size: 12px; color: #aebdcb; }
+  #toolbar, #modebar { display: flex; gap: 6px; padding: 5px 12px; flex-wrap: wrap; background: #22303f; }
+  #modebar { background: #1a2531; border-top: 1px solid #314252; }
+  button { cursor: pointer; border: 1px solid #3d5266; background: #2c3e50; color: #eef3f7; border-radius: 7px; padding: 4px 10px; text-align: left; }
+  button:hover { background: #38506a; }
+  button.active { background: #e8a33d; border-color: #e8a33d; color: #1c1405; }
+  button b { display: block; font-size: 13px; }
+  button span { font-size: 10px; opacity: 0.75; }
+  button.mode.active { background: #3fa66a; border-color: #3fa66a; color: #04150a; }
+  #stage { flex: 1; position: relative; min-height: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+  #hud { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; gap: 10px; padding: 6px 12px; background: rgba(20,28,38,0.82); color: #eef3f7; font-size: 13px; pointer-events: none; }
+  #hud b { color: #ffd94d; }
+  #status { color: #ffe9a8; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>SpanLab <span>· Bridge Stress Sandbox</span></h1>
+    <p>Build across the river, then drop the load. Beams glow red before they snap. Keys 1–7 pick tools, Space drops the load, ← → drive wheels.</p>
+  </header>
+  <div id="toolbar" role="toolbar" aria-label="Build tools"></div>
+  <div id="modebar" role="toolbar" aria-label="Game mode"></div>
+  <div id="stage">
+    <canvas id="game" aria-label="SpanLab physics sandbox: build a bridge across the river and stress-test it"></canvas>
+    <div id="hud"><span id="score"></span><span id="status" role="status" aria-live="polite"></span></div>
+  </div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
